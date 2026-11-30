@@ -64,6 +64,13 @@ function calcularDescuento(cantidad) {
 
 // HU-04: valida los datos del formulario. Devuelve un mensaje de error o "".
 function validar(datos) {
+  if (datos.cliente === "") return "Ingresa el nombre del cliente.";
+  if (!Number.isInteger(datos.cantidad) || datos.cantidad <= 0) {
+    return "La cantidad debe ser un número entero mayor que cero.";
+  }
+  if (datos.cantidad > 500) {
+    return "Para más de 500 unidades solicita una cotización especial.";
+  }
   return "";
 }
 
@@ -78,12 +85,15 @@ function calcular(evento) {
   const datos = {
     cliente: document.getElementById("cliente").value.trim(),
     productoId: document.getElementById("producto").value,
-    cantidad: parseInt(document.getElementById("cantidad").value, 10)
+    cantidad: Number(document.getElementById("cantidad").value || NaN)
   };
 
   const error = validar(datos);
   document.getElementById("mensajeError").textContent = error;
-  if (error) return;
+  if (error) {
+    document.getElementById("resultado").textContent = "Corrige los datos para ver el precio.";
+    return;
+  }
 
   const producto = CATALOGO.find(p => p.id === datos.productoId);
   const precioUnitario = producto.precioBase + calcularCostoZonas();
@@ -98,7 +108,7 @@ function calcular(evento) {
     <p class="total">Total: ${formato.format(total)}</p>`;
 
   guardarEnHistorial({
-    cliente: datos.cliente || "Sin nombre",
+    cliente: datos.cliente,
     producto: producto.nombre,
     cantidad: datos.cantidad,
     total,
