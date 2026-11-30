@@ -1,7 +1,5 @@
-# Historias de usuario – LionsJLW Studio (cotizador)
+Historias de usuario – LionsJLW Studio (cotizador)
 
-Formato: *Como* [rol], *quiero* [funcionalidad], *para* [beneficio] (Cohn, 2004).
-Cada historia se registra como *issue*, se implementa en su propia rama y se integra a `main` por medio de un *pull request*.
 
 | ID | Historia | Responsable | Rama | Prioridad | Estimación |
 |----|----------|-------------|------|-----------|------------|
