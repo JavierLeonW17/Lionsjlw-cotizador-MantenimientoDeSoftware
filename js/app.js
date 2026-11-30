@@ -74,9 +74,41 @@ function validar(datos) {
   return "";
 }
 
-// HU-05: guarda y muestra el historial de cotizaciones.
+// HU-05: historial de las últimas 5 cotizaciones, guardado en el navegador.
+const CLAVE_HISTORIAL = "historialLJW";
+
+function leerHistorial() {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE_HISTORIAL)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
 function guardarEnHistorial(cotizacion) {
-  // pendiente
+  const historial = leerHistorial();
+  historial.unshift(cotizacion);
+  try {
+    localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial.slice(0, 5)));
+  } catch (e) {
+    // Si el navegador no permite guardar, el cotizador sigue funcionando.
+  }
+  mostrarHistorial();
+}
+
+function mostrarHistorial() {
+  const lista = document.getElementById("historial");
+  const historial = leerHistorial();
+  lista.innerHTML = "";
+  if (historial.length === 0) {
+    lista.innerHTML = "<li>Aún no hay cotizaciones.</li>";
+    return;
+  }
+  historial.forEach(c => {
+    const li = document.createElement("li");
+    li.textContent = `${c.fecha} – ${c.cliente}: ${c.cantidad} × ${c.producto} = ${formato.format(c.total)}`;
+    lista.appendChild(li);
+  });
 }
 
 function calcular(evento) {
@@ -118,5 +150,6 @@ function calcular(evento) {
 
 cargarProductos();
 cargarZonas();
+mostrarHistorial();
 document.getElementById("producto").addEventListener("change", cargarZonas);
 document.getElementById("formCotizacion").addEventListener("submit", calcular);
