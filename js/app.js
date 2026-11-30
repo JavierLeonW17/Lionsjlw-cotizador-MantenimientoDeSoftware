@@ -15,9 +15,43 @@ function cargarProductos() {
   });
 }
 
-// HU-02: costo adicional por zonas de estampado (por unidad).
+// HU-02: zonas de estampado. El frente está incluido en el precio base.
+const ZONAS = [
+  { id: "frente",  nombre: "Frente (incluida)", precio: 0 },
+  { id: "espalda", nombre: "Espalda",           precio: 12000 },
+  { id: "manga",   nombre: "Manga",             precio: 8000 }
+];
+
+// Dibuja las casillas de zonas; solo se muestran si el producto es una prenda.
+function cargarZonas() {
+  const contenedor = document.getElementById("zonas");
+  const producto = CATALOGO.find(p => p.id === document.getElementById("producto").value);
+  contenedor.innerHTML = "";
+  if (!producto || !producto.prenda) return;
+
+  const titulo = document.createElement("p");
+  titulo.className = "subtitulo";
+  titulo.textContent = "Zonas de estampado";
+  contenedor.appendChild(titulo);
+
+  ZONAS.forEach(z => {
+    const etiqueta = document.createElement("label");
+    etiqueta.className = "opcion";
+    const casilla = document.createElement("input");
+    casilla.type = "checkbox";
+    casilla.value = z.precio;
+    if (z.precio === 0) { casilla.checked = true; casilla.disabled = true; }
+    const extra = z.precio ? ` (+${formato.format(z.precio)})` : "";
+    etiqueta.append(casilla, ` ${z.nombre}${extra}`);
+    contenedor.appendChild(etiqueta);
+  });
+}
+
+// Suma el costo de las zonas adicionales marcadas (por unidad).
 function calcularCostoZonas() {
-  return 0;
+  let costo = 0;
+  document.querySelectorAll("#zonas input:checked").forEach(c => costo += Number(c.value));
+  return costo;
 }
 
 // HU-03: descuento por volumen. Devuelve un porcentaje entre 0 y 1.
@@ -70,4 +104,6 @@ function calcular(evento) {
 }
 
 cargarProductos();
+cargarZonas();
+document.getElementById("producto").addEventListener("change", cargarZonas);
 document.getElementById("formCotizacion").addEventListener("submit", calcular);

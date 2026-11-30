@@ -63,3 +63,5 @@ button:hover { background: #e0b200; }
 input[type="checkbox"] { width: auto; margin-right: .4rem; }
 #historial { padding-left: 1.1rem; }
 #historial li { margin-bottom: .4rem; }
+.subtitulo { margin: .8rem 0 .2rem; font-weight: 600; }
+.opcion { display: block; margin-top: .25rem; font-weight: 400; cursor: pointer; }
