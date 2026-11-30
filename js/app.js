@@ -55,7 +55,10 @@ function calcularCostoZonas() {
 }
 
 // HU-03: descuento por volumen. Devuelve un porcentaje entre 0 y 1.
+// 12 a 49 unidades: 10 %; 50 o más: 20 %; menos de 12: sin descuento.
 function calcularDescuento(cantidad) {
+  if (cantidad >= 50) return 0.20;
+  if (cantidad >= 12) return 0.10;
   return 0;
 }
 
@@ -91,7 +94,7 @@ function calcular(evento) {
   document.getElementById("resultado").innerHTML = `
     <p>${datos.cantidad} × ${producto.nombre} (${formato.format(precioUnitario)} c/u)</p>
     <p>Subtotal: ${formato.format(subtotal)}</p>
-    <p>Descuento: ${formato.format(descuento)}</p>
+    <p>Descuento (${calcularDescuento(datos.cantidad) * 100} %): ${formato.format(descuento)}</p>
     <p class="total">Total: ${formato.format(total)}</p>`;
 
   guardarEnHistorial({
