@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LionsJLW Studio | Cotizador de estampados</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1>LionsJLW Studio</h1>
+    <p>Cotizador de prendas y artículos personalizados</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h2>Nueva cotización</h2>
+      <form id="formCotizacion" novalidate>
+        <label for="cliente">Nombre del cliente</label>
+        <input type="text" id="cliente" placeholder="Ej.: Laura Gómez">
+
+        <label for="producto">Producto</label>
+        <select id="producto"></select>
+
+        <label for="cantidad">Cantidad</label>
+        <input type="number" id="cantidad" min="1" value="1">
+
+        <!-- HU-02: aquí se agregan las zonas de estampado -->
+        <div id="zonas"></div>
+
+        <!-- HU-04: aquí se muestran los mensajes de validación -->
+        <p id="mensajeError" class="error" aria-live="polite"></p>
+
+        <button type="submit">Calcular precio</button>
+      </form>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Resultado</h2>
+      <div id="resultado">Completa el formulario para ver el precio.</div>
+    </section>
+
+    <!-- HU-05: aquí se muestra el historial de cotizaciones -->
+    <section class="tarjeta" id="seccionHistorial">
+      <h2>Historial</h2>
+      <ul id="historial"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto académico – Mantenimiento de software · Corporación Universitaria Iberoamericana</p>
+  </footer>
+
+  <script src="js/catalogo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

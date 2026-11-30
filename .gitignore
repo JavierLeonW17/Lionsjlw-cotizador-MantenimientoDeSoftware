@@ -1,0 +1,20 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración de editores
+.vscode/
+.idea/
+*.swp
+
+# Dependencias y compilados (por si el proyecto crece)
+node_modules/
+dist/
+
+# Registros y archivos temporales
+*.log
+*.tmp
+
+# Variables de entorno y credenciales
+.env
