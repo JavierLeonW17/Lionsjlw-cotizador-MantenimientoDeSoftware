@@ -15,13 +15,6 @@ function cargarProductos() {
   });
 }
 
-// HU-02: zonas de estampado. El frente está incluido en el precio base.
-const ZONAS = [
-  { id: "frente",  nombre: "Frente (incluida)", precio: 0 },
-  { id: "espalda", nombre: "Espalda",           precio: 12000 },
-  { id: "manga",   nombre: "Manga",             precio: 8000 }
-];
-
 // Dibuja las casillas de zonas; solo se muestran si el producto es una prenda.
 function cargarZonas() {
   const contenedor = document.getElementById("zonas");
@@ -34,7 +27,7 @@ function cargarZonas() {
   titulo.textContent = "Zonas de estampado";
   contenedor.appendChild(titulo);
 
-  ZONAS.forEach(z => {
+  CONFIG.zonas.forEach(z => {
     const etiqueta = document.createElement("label");
     etiqueta.className = "opcion";
     const casilla = document.createElement("input");
@@ -55,11 +48,10 @@ function calcularCostoZonas() {
 }
 
 // HU-03: descuento por volumen. Devuelve un porcentaje entre 0 y 1.
-// 12 a 49 unidades: 10 %; 50 o más: 20 %; menos de 12: sin descuento.
+// Las reglas están en CONFIG.descuentos.
 function calcularDescuento(cantidad) {
-  if (cantidad >= 50) return 0.20;
-  if (cantidad >= 12) return 0.10;
-  return 0;
+  const regla = CONFIG.descuentos.find(r => cantidad >= r.desde);
+  return regla ? regla.porcentaje : 0;
 }
 
 // HU-04: valida los datos del formulario. Devuelve un mensaje de error o "".
@@ -68,14 +60,14 @@ function validar(datos) {
   if (!Number.isInteger(datos.cantidad) || datos.cantidad <= 0) {
     return "La cantidad debe ser un número entero mayor que cero.";
   }
-  if (datos.cantidad > 500) {
-    return "Para más de 500 unidades solicita una cotización especial.";
+  if (datos.cantidad > CONFIG.cantidadMaxima) {
+    return "Para más de " + CONFIG.cantidadMaxima + " unidades solicita una cotización especial.";
   }
   return "";
 }
 
-// HU-05: historial de las últimas 5 cotizaciones, guardado en el navegador.
-const CLAVE_HISTORIAL = "historialLJW";
+// HU-05: historial de las últimas cotizaciones, guardado en el navegador.
+const CLAVE_HISTORIAL = CONFIG.historial.clave;
 
 function leerHistorial() {
   try {
@@ -89,7 +81,7 @@ function guardarEnHistorial(cotizacion) {
   const historial = leerHistorial();
   historial.unshift(cotizacion);
   try {
-    localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial.slice(0, 5)));
+    localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial.slice(0, CONFIG.historial.maximo)));
   } catch (e) {
     // Si el navegador no permite guardar, el cotizador sigue funcionando.
   }
