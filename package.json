@@ -1,0 +1,10 @@
+{
+  "name": "lionsjlw-cotizador",
+  "version": "1.1.0",
+  "description": "Cotizador de estampados de LionsJLW Studio",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-reporter=spec",
+    "test:caracterizacion": "python3 tests/caracterizacion.py"
+  }
+}

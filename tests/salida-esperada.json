@@ -1,0 +1,232 @@
+{
+ "casos": [
+  {
+   "entrada": [
+    "",
+    "camiseta",
+    "5",
+    []
+   ],
+   "error": "Ingresa el nombre del cliente.",
+   "resultado": "Corrige los datos para ver el precio."
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "2.5",
+    []
+   ],
+   "error": "La cantidad debe ser un número entero mayor que cero.",
+   "resultado": "Corrige los datos para ver el precio."
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "",
+    []
+   ],
+   "error": "La cantidad debe ser un número entero mayor que cero.",
+   "resultado": "Corrige los datos para ver el precio."
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "0",
+    []
+   ],
+   "error": "La cantidad debe ser un número entero mayor que cero.",
+   "resultado": "Corrige los datos para ver el precio."
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "-3",
+    []
+   ],
+   "error": "La cantidad debe ser un número entero mayor que cero.",
+   "resultado": "Corrige los datos para ver el precio."
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "600",
+    []
+   ],
+   "error": "Para más de 500 unidades solicita una cotización especial.",
+   "resultado": "Corrige los datos para ver el precio."
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "500",
+    []
+   ],
+   "error": "",
+   "resultado": "500 × Camiseta ($ 35.000 c/u) | Subtotal: $ 17.500.000 | Descuento (20 %): $ 3.500.000 | Total: $ 14.000.000"
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "1",
+    []
+   ],
+   "error": "",
+   "resultado": "1 × Camiseta ($ 35.000 c/u) | Subtotal: $ 35.000 | Descuento (0 %): $ 0 | Total: $ 35.000"
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "11",
+    [
+     "Espalda"
+    ]
+   ],
+   "error": "",
+   "resultado": "11 × Camiseta ($ 47.000 c/u) | Subtotal: $ 517.000 | Descuento (0 %): $ 0 | Total: $ 517.000"
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "12",
+    [
+     "Espalda"
+    ]
+   ],
+   "error": "",
+   "resultado": "12 × Camiseta ($ 47.000 c/u) | Subtotal: $ 564.000 | Descuento (10 %): $ 56.400 | Total: $ 507.600"
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "49",
+    [
+     "Manga"
+    ]
+   ],
+   "error": "",
+   "resultado": "49 × Camiseta ($ 43.000 c/u) | Subtotal: $ 2.107.000 | Descuento (10 %): $ 210.700 | Total: $ 1.896.300"
+  },
+  {
+   "entrada": [
+    "Ana",
+    "camiseta",
+    "50",
+    [
+     "Espalda",
+     "Manga"
+    ]
+   ],
+   "error": "",
+   "resultado": "50 × Camiseta ($ 55.000 c/u) | Subtotal: $ 2.750.000 | Descuento (20 %): $ 550.000 | Total: $ 2.200.000"
+  },
+  {
+   "entrada": [
+    "Laura Gómez",
+    "buzo",
+    "20",
+    [
+     "Espalda"
+    ]
+   ],
+   "error": "",
+   "resultado": "20 × Buzo ($ 87.000 c/u) | Subtotal: $ 1.740.000 | Descuento (10 %): $ 174.000 | Total: $ 1.566.000"
+  },
+  {
+   "entrada": [
+    "Empresa XYZ",
+    "buzo",
+    "137",
+    [
+     "Espalda",
+     "Manga"
+    ]
+   ],
+   "error": "",
+   "resultado": "137 × Buzo ($ 95.000 c/u) | Subtotal: $ 13.015.000 | Descuento (20 %): $ 2.603.000 | Total: $ 10.412.000"
+  },
+  {
+   "entrada": [
+    "Pedro",
+    "gorra",
+    "13",
+    []
+   ],
+   "error": "",
+   "resultado": "13 × Gorra ($ 30.000 c/u) | Subtotal: $ 390.000 | Descuento (10 %): $ 39.000 | Total: $ 351.000"
+  },
+  {
+   "entrada": [
+    "Pedro",
+    "mug",
+    "12",
+    []
+   ],
+   "error": "",
+   "resultado": "12 × Mug ($ 25.000 c/u) | Subtotal: $ 300.000 | Descuento (10 %): $ 30.000 | Total: $ 270.000"
+  },
+  {
+   "entrada": [
+    "Pedro",
+    "termo",
+    "50",
+    []
+   ],
+   "error": "",
+   "resultado": "50 × Termo ($ 45.000 c/u) | Subtotal: $ 2.250.000 | Descuento (20 %): $ 450.000 | Total: $ 1.800.000"
+  },
+  {
+   "entrada": [
+    "Pedro",
+    "bolso",
+    "7",
+    []
+   ],
+   "error": "",
+   "resultado": "7 × Bolso de tela ($ 28.000 c/u) | Subtotal: $ 196.000 | Descuento (0 %): $ 0 | Total: $ 196.000"
+  },
+  {
+   "entrada": [
+    "  Sofía  ",
+    "bolso",
+    "33",
+    []
+   ],
+   "error": "",
+   "resultado": "33 × Bolso de tela ($ 28.000 c/u) | Subtotal: $ 924.000 | Descuento (10 %): $ 92.400 | Total: $ 831.600"
+  }
+ ],
+ "zonas_por_producto": {
+  "camiseta": [
+   " Frente (incluida)",
+   " Espalda (+$ 12.000)",
+   " Manga (+$ 8.000)"
+  ],
+  "buzo": [
+   " Frente (incluida)",
+   " Espalda (+$ 12.000)",
+   " Manga (+$ 8.000)"
+  ],
+  "gorra": [],
+  "mug": [],
+  "termo": [],
+  "bolso": []
+ },
+ "historial": [
+  "Sofía: 33 × Bolso de tela = $ 831.600",
+  "Pedro: 7 × Bolso de tela = $ 196.000",
+  "Pedro: 50 × Termo = $ 1.800.000",
+  "Pedro: 12 × Mug = $ 270.000",
+  "Pedro: 13 × Gorra = $ 351.000"
+ ],
+ "errores_js": []
+}

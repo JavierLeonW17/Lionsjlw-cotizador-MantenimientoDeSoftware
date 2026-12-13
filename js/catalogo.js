@@ -9,3 +9,5 @@ const CATALOGO = [
   { id: "termo",    nombre: "Termo",    precioBase: 45000 },
   { id: "bolso",    nombre: "Bolso de tela", precioBase: 28000 }
 ];
+
+if (typeof module !== "undefined") module.exports = CATALOGO;
